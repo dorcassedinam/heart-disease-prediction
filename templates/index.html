@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <head>
+    <!-- Define the character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Make the page responsive on different screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Set the browser tab title -->
+    <title>Heart Disease Prediction</title>
+
+    <!-- Connect the external CSS stylesheet -->
+   <!-- Load the stylesheet from Vercel's public folder -->
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+   <!-- Main application header -->
+<div class="header">
+
+    <!-- Heart icon -->
+    <div class="heart-icon">♡</div>
+
+    <!-- Application title -->
+    <h1>Heart Disease Prediction</h1>
+
+    <!-- Application description -->
+    <p>
+        A machine learning-powered system for predicting
+        heart disease based on patient information.
+    </p>
+
+</div>
+
+    <!-- Create a form that sends patient details to Flask -->
+    <form action="/predict" method="POST">
+
+        <!-- Age input -->
+        <label>Age:</label>
+        <input type="number" name="age" min="1" required>
+        <br><br>
+
+        <!-- Sex selection -->
+        <label>Sex:</label>
+        <select name="sex" required>
+            <option value="">Select sex</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <br><br>
+
+        <!-- Blood pressure input -->
+        <label>Blood Pressure:</label>
+        <input type="number" name="blood_pressure" required>
+        <br><br>
+
+        <!-- Cholesterol input -->
+        <label>Cholesterol:</label>
+        <input type="number" name="cholesterol" required>
+        <br><br>
+
+        <!-- BMI input -->
+        <label>BMI:</label>
+        <input type="number" name="bmi" step="0.1" required>
+        <br><br>
+
+        <!-- Smoking status selection -->
+        <label>Smoker:</label>
+        <select name="smoker" required>
+            <option value="">Select status</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+        <br><br>
+
+        <!-- Diabetes status selection -->
+        <label>Diabetes:</label>
+        <select name="diabetes" required>
+            <option value="">Select status</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+        <br><br>
+
+        <!-- Physical activity input -->
+        <label>Physical Activity:</label>
+        <input type="number" name="physical_activity" min="0" max="4" required>
+        <br><br>
+
+        <!-- Family history selection -->
+        <label>Family History:</label>
+        <select name="family_history" required>
+            <option value="">Select status</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+        <br><br>
+
+        <!-- Stress level input -->
+        <label>Stress Level:</label>
+        <input type="number" name="stress_level" min="1" max="9" required>
+        <br><br>
+
+        <!-- Submit the patient information -->
+        <button type="submit">Predict</button>
+
+    </form>
+
+    <!-- Display the prediction result if one is available -->
+{% if result %}
+<div class="result-box {% if result == 'Heart Disease' %}positive{% else %}negative{% endif %}">
+
+    <!-- Display the result heading -->
+    <h2>Prediction Result</h2>
+
+    <!-- Display the actual prediction -->
+    <p>{{ result }}</p>
+
+</div>  <!-- Provide an option to return to the patient information form -->
+<a href="/" class="another-patient">Predict Another Patient</a>
+{% endif %}
+
+
+<!-- Display an educational disclaimer -->
+<footer class="disclaimer">
+
+    <!-- Explain the limitation of the prediction system -->
+    <p>
+        Disclaimer: This application is developed for educational
+        purposes only. Its predictions are based on a synthetic
+        dataset and should not be used as a substitute for
+        professional medical advice, diagnosis, or treatment.
+    </p>
+
+</footer>
+</body>
+</html>
